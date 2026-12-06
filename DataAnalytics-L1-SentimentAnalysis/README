@@ -1,0 +1,44 @@
+Sentiment Analysis on Tweets
+
+Oasis Infobyte SIP | Data Analytics | Level 1 - Task 4 Intern: Vijayasree G
+
+Objective
+
+Build machine learning models that classify the sentiment of tweets as positive, negative or neutral, and compare their performance.
+
+Dataset
+
+Tweet Sentiment Extraction (Kaggle): 27,481 labelled tweets (neutral 40.5%, positive 31.2%, negative 28.3%). Columns used: text and sentiment. The file Tweets.csv is included in this folder.
+
+Tools Used
+
+Python, pandas, scikit-learn, NLTK, WordCloud, matplotlib, seaborn, Jupyter Notebook
+
+What Was Done
+Loaded the data and checked the class distribution (bar chart)
+Text preprocessing: lowercase, removal of URLs, mentions, punctuation and digits, tokenisation (NLTK TweetTokenizer), stopword removal (negation words kept on purpose, e.g. "not", "no"), lemmatisation
+WordCloud for each sentiment class
+Stratified 80/20 train/test split
+TF-IDF feature extraction (unigrams and bigrams), fitted on training data only
+Trained 3 classifiers: Multinomial Naive Bayes, Logistic Regression, Linear SVM
+Evaluated with accuracy, precision, recall, F1-score and confusion matrix for each model
+Error analysis of 5 misclassified tweets
+Demo predictions on new sentences
+Results
+Model	Accuracy	Precision (macro)	Recall (macro)	F1 (macro)
+Naive Bayes	0.6377	0.6980	0.6138	0.6269
+Logistic Regression	0.7022	0.7205	0.6940	0.7026
+Linear SVM	0.6895	0.6958	0.6888	0.6916
+
+Best model: Logistic Regression (accuracy 70.2%, macro F1 0.703).
+
+Key Insights
+Positive tweets are the easiest class to detect; the neutral class causes most confusion because it has few emotional words.
+Naive Bayes over-predicts the neutral class and misses many negative tweets (negative recall 42.9%).
+Common errors come from slang, sarcasm, very short tweets, mixed feelings and masked words.
+Applications: brand monitoring, customer feedback analysis, support ticket prioritisation.
+Files
+Sentiment_Analysis.ipynb - main notebook with code, charts and observations
+Tweets.csv - dataset used
+screenshots/ - class distribution, WordClouds, confusion matrices
+README.md - project description
