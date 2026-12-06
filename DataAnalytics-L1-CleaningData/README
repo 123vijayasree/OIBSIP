@@ -1,0 +1,45 @@
+Data Cleaning: Dirty Cafe Sales
+
+Oasis Infobyte SIP | Data Analytics | Level 1 - Task 3 Intern: VIJAYASREE G
+
+Objective
+
+Take a deliberately messy dataset and transform it into a clean, analysis-ready dataset, documenting every cleaning decision.
+
+Dataset
+
+Cafe Sales - Dirty Data for Cleaning Training (Kaggle): 10,000 transactions with columns Transaction ID, Item, Quantity, Price Per Unit, Total Spent, Payment Method, Location, Transaction Date.
+
+Tools Used
+
+Python, pandas, numpy, matplotlib, seaborn, Jupyter Notebook
+
+Cleaning Steps and Decisions
+Data quality report: nulls, ERROR/UNKNOWN placeholders, duplicates, data types and value ranges per column.
+Standardisation: converted the hidden missing values (ERROR, UNKNOWN) to NaN, stripped spaces, checked category names, converted numbers and dates to correct types.
+Missing data handling (a different strategy per column):
+Quantity, Price Per Unit, Total Spent: recalculated using Total = Quantity x Price (exact values, no guessing); rows that could not be recovered were deleted.
+Item: inferred from price when the price belongs to only one item (Coffee, Cookie, Salad, Tea); otherwise labelled Unknown.
+Payment Method and Location: filled with Unknown, because about a third of values were missing and mode imputation would distort the real distribution.
+Transaction Date: rows deleted, because a date cannot be inferred and forward fill is not valid on unsorted data.
+Duplicate removal: checked full-row and Transaction ID duplicates (0 found).
+Outlier detection (IQR): Quantity and Price have none. Total Spent has flagged values equal to 25.0, which is a valid maximum order (5 x 5.0), so all outliers were retained.
+Data type correction: Quantity as integer, prices as float, Transaction Date as datetime, categorical columns as category.
+Integrity check: Total Spent equals Quantity x Price Per Unit on every row.
+Before vs After
+Metric                                       Before	  |  After
+----------------------------------------------------------------
+Row count	                                    10,000 	|   9,514
+Null (NaN) values                              6,826 	|     0
+ERROR / UNKNOWN placeholder values   	        3,256   |	    0
+Duplicate rows                                  0  	  |     0
+Columns with correct dtype (out of 8)	          4     |     8
+----------------------------------------------------------------
+
+Only 486 rows (4.9%) were deleted: 26 with unrecoverable numeric values and 460 with a missing date.
+
+Files
+Data_Cleaning.ipynb - full notebook with code, outputs and documented decisions
+dirty_cafe_sales.csv - original messy dataset
+cleaned_cafe_sales.csv - cleaned dataset
+README.md - project description
