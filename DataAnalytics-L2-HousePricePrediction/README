@@ -1,0 +1,52 @@
+Predicting House Prices with Linear Regression
+
+Oasis Infobyte SIP | Data Analytics | Level 2 - Task 1 Intern: Vijayasree G
+
+Objective:-
+
+Build and evaluate a Linear Regression model that predicts house prices from features such as area, location, rooms and age, and interpret which features have the biggest impact on price.
+
+Dataset:-
+
+Ames Housing Dataset (Kaggle): 2,930 house sales in Ames, Iowa with 80 features. Target: SalePrice. The file AmesHousing.csv is included in this folder.
+
+Tools Used
+
+Python, pandas, numpy, scikit-learn, matplotlib, seaborn, scipy, Jupyter Notebook
+
+What Was Done
+1.EDA: null check (27 columns with missing values), descriptive statistics, distribution of SalePrice (skewness 1.74)
+2.Feature selection discussion: 12 numeric and 5 categorical features chosen for area, location, rooms, age and quality, with reasons
+3.Missing values: median for Lot Frontage, 0 for missing areas (no basement/garage/veneer), None category for no garage
+4.Outliers: 5 houses above 4,000 sq ft removed
+5.One-Hot Encoding of categorical features (54 features in total)
+6.Correlation heatmap
+7.80/20 train/test split and Linear Regression model
+8.Evaluation: MSE, RMSE, MAE, R2
+9.Actual vs predicted scatter plot, residual plot, residual distribution and Q-Q plot
+10.Coefficient analysis (standardised and raw)
+11.Bonus: Ridge and Lasso comparison
+
+Results:-
+
+Model	               RMSE  	  MAE	    R2
+------------------------------------------
+Linear Regression	   26,062	 17,103	 0.9045
+Ridge (alpha=10)   	 26,116	 17,119  0.9041
+Lasso (alpha=100)	   26,156	 17,152	 0.9038
+------------------------------------------
+
+Linear Regression: MSE = 679,206,212, train R2 = 0.8905, test R2 = 0.9045 (no overfitting).
+
+Key Insights
+*Strongest price drivers: living area (about $55 per sq ft), overall quality (about $11,800 per quality point) and basement and garage area. House age lowers the price (about $440 per year).
+*Residuals show a funnel shape: the model under-predicts expensive houses. A log transform of the price is the first improvement to try.
+*Ridge and Lasso did not improve accuracy because the plain model was not overfitting; Lasso removed 8 of 54 features with almost no loss.
+
+Files:-
+
+*House_Price_Prediction.ipynb - main notebook with code, charts and observations
+*AmesHousing.csv - dataset used
+*screenshots/ - correlation heatmap, actual vs predicted, residual plot, coefficient chart
+*README.md - project description
+ 
