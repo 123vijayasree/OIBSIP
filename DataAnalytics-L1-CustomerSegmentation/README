@@ -1,0 +1,49 @@
+Customer Segmentation Analysis (RFM + K-Means)
+
+Oasis Infobyte SIP | Data Analytics | Level 1 - Task 2 Intern: Vijayashree
+
+Objective
+
+Segment an e-commerce company's customers into distinct groups based on purchasing behaviour using RFM analysis and K-Means clustering, and recommend a marketing action for each segment.
+
+Dataset
+
+E-Commerce Data / Online Retail dataset (Kaggle / UCI Machine Learning Repository): 541,909 transactions of a UK online retailer with columns InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country.
+
+The dataset file (data.csv, about 45 MB) is not uploaded here because of GitHub's file size limit. Download it from Kaggle (search "E-Commerce Data") and place it in the same folder as the notebook to run the code.
+
+Tools Used
+
+Python, pandas, numpy, scikit-learn (KMeans, StandardScaler), matplotlib, seaborn, Jupyter Notebook
+
+What Was Done
+Loaded the data and inspected structure, nulls and duplicates
+Cleaned the data: removed rows without CustomerID, duplicates, cancelled orders and invalid quantity/price (541,909 rows reduced to 392,692; 4,338 customers)
+Descriptive statistics: average order value, purchase frequency, customer lifetime value
+RFM feature engineering (Recency, Frequency, Monetary)
+Log transform and StandardScaler normalisation
+Elbow method and silhouette score to choose K (K = 4)
+K-Means clustering with scatter plot visualisations (Recency vs Monetary, Frequency vs Monetary, Recency vs Frequency)
+Cluster profiling and bar chart of customers per cluster
+Marketing recommendations for each segment
+Key Results
+Average order value is about 480; average customer lifetime value is about 2,049 (median 669), so a small group of customers spends far more than the rest.
+Average purchase frequency is about 4.3 orders per customer.
+
+
+| Segment | Avg Recency (days) | Avg Frequency | Avg Spend | % Customers | % Revenue |
+|---|---|---|---|---|---|
+| Champions | 12 | 13.8 | 8,088 | 16.4% | 64.9% |
+| Loyal Customers | 72 | 4.1 | 1,802 | 26.9% | 23.6% |
+| Recent / New Customers | 18 | 2.2 | 557 | 19.3% | 5.2% |
+| Lost / At-Risk | 182 | 1.3 | 341 | 37.4% | 6.2% |
+
+Marketing Recommendations
+Champions: VIP loyalty programme, early access to new products and personalised offers, since 16% of customers bring 65% of revenue.
+Loyal Customers: Upselling, product bundles and reward points to move them towards Champions.
+Recent / New Customers: Welcome offers, follow-up emails and a second-purchase discount to build the habit.
+Lost / At-Risk: Low-cost automated win-back emails with a discount.
+Files
+Customer_Segmentation.ipynb - main notebook with code, charts and observations
+screenshots/ - elbow chart, cluster scatter plots, customers-per-cluster bar chart
+README.md - project description
