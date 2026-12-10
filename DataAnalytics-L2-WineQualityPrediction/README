@@ -1,0 +1,45 @@
+Wine Quality Prediction
+
+Oasis Infobyte SIP | Data Analytics | Level 2 - Task 2 Intern: Vijayasree G
+
+Objective
+
+Train and compare Random Forest, SGD and SVC classifiers that predict the quality of red wine from its physicochemical properties.
+
+Dataset
+
+Red Wine Quality (UCI / Kaggle): 1,599 wines, 11 chemical features and a quality score from 3 to 8. After removing 240 duplicate rows, 1,359 wines were used. The file winequality-red.csv is included in this folder.
+
+Tools Used
+
+Python, pandas, numpy, scikit-learn (RandomForestClassifier, SGDClassifier, SVC), matplotlib, seaborn, Jupyter Notebook
+
+What Was Done
+Loaded and inspected the data (no nulls, 240 duplicates removed)
+Checked the quality class distribution (strongly imbalanced: scores 5 and 6 are 82% of wines)
+EDA: distribution plots of all 11 features, correlation heatmap, boxplots
+Class imbalance discussion
+Feature engineering: grouped quality into 3 classes (low = 3-5, medium = 6, high = 7-8). A Random Forest on the original scores had macro F1 of only 0.29 because rare scores were never predicted
+Stratified 80/20 train/test split
+Trained Random Forest, SGD Classifier and SVC (all with class_weight='balanced'; scaling for SGD and SVC)
+Evaluated with accuracy, classification report and confusion matrix
+Random Forest feature importance
+Comparison table with 5-fold cross-validation
+                                               
+Results:-
+| Model | Accuracy | F1 (macro) | Recall of HIGH class | CV F1 (macro, 5-fold) |
+| Random Forest | 0.610 | 0.600 | 0.568 | 0.601 |
+| SGD Classifier | 0.518 | 0.472 | 0.703 | 0.498 |
+| SVC (RBF) | 0.592 | 0.580 | 0.703 | 0.578 |
+                                               
+Best model: Random Forest (best accuracy and macro F1, most balanced across classes).
+
+Key Insights
+Alcohol, sulphates and volatile acidity are the most important features for quality.
+The medium class (quality 6) is the hardest to predict because it overlaps with both low and high quality.
+Scores are about 60%, which is realistic because quality is rated by human tasters.
+Files
+Wine_Quality_Prediction.ipynb - main notebook with code, charts and observations
+winequality-red.csv - dataset used
+screenshots/ - class distribution, correlation heatmap, confusion matrices, feature importance
+README.md - project description
