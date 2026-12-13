@@ -1,0 +1,56 @@
+Credit Card Fraud Detection
+
+**Oasis Infobyte SIP | Data Analytics | Level 2 - Task 3**
+**Intern:** Vijayasree G
+
+1. Objective
+Build a machine learning pipeline that detects fraudulent credit card transactions in a heavily imbalanced dataset, with class imbalance handling as the core challenge.
+
+2.Dataset
+Credit Card Fraud Detection (Kaggle, ULB Machine Learning Group). The original dataset has 284,807 transactions by European cardholders over 2 days, of which 492 are fraud (0.17%). Columns: `Time`, `V1`-`V28` (anonymised PCA features), `Amount`, `Class` (1 = fraud).
+
+The dataset file (about 150 MB) is not uploaded here because of GitHub's file size limit. Download it from Kaggle (search "Credit Card Fraud Detection") and place it next to the notebook as `creditcard.csv`, or let the notebook download it with `kagglehub`.
+
+**Data used in this run:** (WRITE: total rows = ____, fraud cases = ____, fraud in test set = ____. Take these from the Section 1 and Section 4 outputs of the notebook. If a reduced sample was used, state that fraud cases were kept and normal transactions were randomly reduced, so the fraud share is higher than the original 0.17%.)
+
+3. Tools Used
+Python, pandas, numpy, scikit-learn, imbalanced-learn (SMOTE), matplotlib, seaborn, Jupyter Notebook
+
+4. What Was Done
+1. Class imbalance analysis (fraud percentage and imbalance ratio)
+2. EDA: transaction amount for fraud vs normal, time-of-day analysis
+3. Explained why accuracy is misleading, with a dummy model that always predicts "normal"
+4. Feature preparation: RobustScaler for Amount, Hour created from Time
+5. Stratified 80/20 split so fraud cases appear in both train and test sets
+6. Imbalance handling: SMOTE (applied to training data only, inside a pipeline) and `class_weight='balanced_subsample'`
+7. Trained Logistic Regression (no balancing), Logistic Regression + SMOTE and Random Forest + class weights
+8. Evaluation: precision, recall, F1 (fraud class), AUC-ROC, PR-AUC, confusion matrices, ROC and precision-recall curves
+9. Recall vs precision discussion and decision threshold analysis
+10. Feature importance and coefficient analysis
+11. Scalability discussion for 1 million transactions per hour, with a speed benchmark
+
+5.Results (decision threshold 0.5, fraud class)
+
+| Model | Precision | Recall | F1 | AUC-ROC | PR-AUC | Accuracy |
+|---|---|---|---|---|---|---|
+| Logistic Regression (no balancing) | 0.8889 | 0.8 | 0.8421 | 0.9390 | 0.8757 | 0.9987 |
+| Logistic Regression + SMOTE | 0.4500 | 0.9 | 0.6000 | 0.9040 | 0.8711 | 0.9950 |
+| Random Forest (class_weight) | 1.0000 | 0.7 | 0.8235 | 0.9473 | 0.8793 | 0.9987 |
+
+6. Analysis
+- **Accuracy is misleading.** All three models have an accuracy of 99.5% or more, but their fraud F1-scores range from 0.60 to 0.84. Accuracy cannot tell the models apart, so precision, recall, F1 and PR-AUC are used instead.
+- **Logistic Regression + SMOTE has the highest recall (0.9)**, so it catches the most fraud, but its precision drops to 0.45: more than half of its fraud alerts are false alarms. This is the recall vs precision trade-off. SMOTE also did not improve PR-AUC (0.8711 vs 0.8757 for the plain model).
+- **Random Forest has no false alarms (precision 1.0)** and the best ranking quality (highest AUC-ROC 0.9473 and PR-AUC 0.8793), but at the 0.5 threshold it catches fewer frauds (recall 0.7).
+- **Plain Logistic Regression** gives the best F1 (0.8421) at this threshold, with a good balance between recall (0.8) and precision (0.89).
+- **Small test set warning:** recall moves in steps of 0.1, which means the test set contains only a handful of fraud cases, so one more or one less caught fraud changes the score a lot. These results show the trend and need to be confirmed on the full dataset.
+
+ 7.Which Model Is Best?
+**Random Forest** is the best model for ranking transactions by fraud risk (highest AUC-ROC and PR-AUC, no false alarms), and its recall can be raised by lowering the decision threshold (Section 7 of the notebook). If a fixed threshold of 0.5 is used and the goal is to catch as much fraud as possible, Logistic Regression + SMOTE has the highest recall, but it creates many false alarms. Recall matters most in fraud detection, but the threshold must balance missed fraud against false alarms.
+
+8.Scalability
+1 million transactions per hour is about 278 per second. Scoring a transaction takes milliseconds, so the model can be served as a stateless service, scaled horizontally behind a load balancer, fed by a message queue (for example Kafka), and retrained regularly offline. Details and a speed benchmark are in Section 9 of the notebook.
+
+9. Files
+- `Fraud_Detection.ipynb` - main notebook with code, charts and observations
+- `screenshots/` - class distribution, amount and hour charts, confusion matrices, ROC and PR curves, feature importance
+- `README.md` - project description
