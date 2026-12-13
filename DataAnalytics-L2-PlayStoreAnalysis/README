@@ -1,0 +1,50 @@
+Unveiling the Android App Market: Google Play Store Analysis
+
+Oasis Infobyte SIP | Data Analytics | Level 2 - Task 4 Intern: Vijayasree G
+
+Objective
+
+Clean the real-world Google Play Store data, explore categories, ratings, size and pricing, run sentiment analysis on user reviews with VADER, and give data-driven insights for a developer planning to launch a new app.
+
+Datasets
+
+Google Play Store Apps (Kaggle), two files loaded separately:
+
+googleplaystore.csv: 10,841 rows, 13 columns (app details)
+googleplaystore_user_reviews.csv: 64,295 rows, 5 columns (user reviews)
+Tools Used
+
+Python, pandas, numpy, matplotlib, seaborn, VADER (vaderSentiment), Plotly, scikit-learn (metrics), Jupyter Notebook
+
+What Was Done
+Loaded both datasets separately and inspected types, nulls and duplicates
+Data cleaning: removed 1 corrupted row and 483 duplicate rows, kept one row per app (9,659 unique apps); converted Installs (10,000+), Price ($4.99), Size (19M, 201k) and Reviews to numbers and Last Updated to a date; handled nulls with a reason for each column; removed 26,868 empty and 7,735 duplicate reviews (29,692 reviews left)
+Category analysis: number of apps per category and saturation
+Ratings analysis: rating distribution and average rating by category
+Size vs installs: scatter plot and correlation
+Pricing analysis: free vs paid, paid price distribution, estimated revenue by category
+Sentiment analysis with VADER on reviews, compared with the dataset's own labels
+Sentiment by category
+Interactive Plotly chart (also saved as category_bubble_chart.html; open it in a browser)
+Three data-driven insights for a new app developer
+Key Findings
+Most crowded categories: FAMILY (1,876 apps), GAME (946) and TOOLS (829) hold 37.8% of all apps. EDUCATION has only 106 apps but a median of 1,000,000 installs and a rating of 4.35.
+Ratings: average 4.17, median 4.30; 76.7% of apps are rated 4.0 or higher. EVENTS (4.44) and ART_AND_DESIGN (4.36) are the best rated; DATING (3.98) is the lowest.
+Size vs installs: weak positive correlation (Pearson 0.134, Spearman 0.310).
+Pricing: 92.2% of apps are free. The median paid price is $2.99 and 79% of paid apps cost $4.99 or less. Free apps have a median of 100,000 installs against 1,000 for paid apps. The revenue estimate is dominated by a few apps (for example Minecraft and the novelty "I am Rich" apps), so it is only a rough minimum.
+Sentiment (VADER): 68.0% positive, 19.8% negative and 12.2% neutral. VADER agrees with the dataset's labels on 76.5% of reviews.
+Most positive categories: AUTO_AND_VEHICLES, HEALTH_AND_FITNESS, EDUCATION. Most negative: VIDEO_PLAYERS, SOCIAL, ENTERTAINMENT.
+Insights for a New App Developer
+Choose a category by demand compared with competition: EDUCATION offers high installs, high ratings and positive reviews with few competitors, while BUSINESS and MEDICAL are crowded with low installs.
+Launch as a free app (ads or in-app purchases); if paid, price between $0.99 and $4.99.
+The quality bar is high (76.7% of apps are rated 4.0 or higher), so keep ratings above 4.0 and watch review sentiment, especially in demanding categories such as video players, social and communication.
+Limitations
+
+Installs are ranges (lower limit only), the revenue estimate ignores Google's commission, and the sentiment results cover only 816 apps that have reviews.
+
+Files
+Play_Store_Analysis.ipynb - main notebook with code, charts and observations
+googleplaystore.csv, googleplaystore_user_reviews.csv - datasets used
+category_bubble_chart.html - interactive Plotly chart (download and open in a browser)
+screenshots/ - key charts
+README.md - project description
