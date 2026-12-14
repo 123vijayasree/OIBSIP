@@ -1,0 +1,61 @@
+Autocomplete and Autocorrect Data Analytics
+
+Oasis Infobyte SIP | Data Analytics | Level 2 - Task 5 Intern: Vijayasree G
+Objective
+
+Build and compare text-prediction (autocomplete) and spelling-correction (autocorrect) algorithms using NLP, measure their accuracy and efficiency, and discuss their limits compared with production systems such as Google Keyboard.
+
+Corpus
+
+17 books from the Project Gutenberg collection in NLTK (novels, plays, poems and stories; the King James Bible was left out because it is very repetitive). The corpus downloads automatically inside the notebook, so no data file is needed.
+
+1,610,959 raw tokens, 1,318,261 words after preprocessing, 60,424 sentences
+90% of sentences for training (34,509 unique words), 10% unseen sentences for testing
+Tools Used
+
+Python, pandas, numpy, NLTK (Gutenberg corpus, stopwords), pyspellchecker, collections.Counter, matplotlib, seaborn, Jupyter Notebook
+
+What Was Done
+Corpus collection (NLTK Gutenberg)
+Preprocessing: tokenisation, lowercasing, punctuation and number removal; stopword removal for the word-frequency analysis only (stopwords are kept for prediction because users type them constantly)
+Top 20 most frequent words bar chart
+Autocomplete: unigram baseline, bigram and trigram-with-backoff models; tested on 14 input prefixes (top 3 predictions each), also with the first letters of the next word typed
+Autocomplete metrics on 10,000 unseen positions: Top-1 accuracy, Recall@3, Precision@3 and coverage, with 0, 1 and 2 typed letters
+Autocorrect: three edit-distance approaches: pyspellchecker, my own Norvig-style corrector (corpus vocabulary, frequency ranking) and the same corrector with bigram context
+Autocorrect tests: 34 deliberately misspelled words, plus 1,000 automatic typos, 1,000 correct words and 500 rare valid words
+Autocorrect metrics: correction rate (recall), precision, overall accuracy, and a confusion matrix (before vs after)
+Efficiency comparison: time per query and table sizes
+Limitations vs Google Keyboard
+Results
+Autocomplete (10,000 unseen positions, 3 suggestions)
+Typed letters	Model	Top-1 accuracy	Recall@3	Precision@3
+0	Unigram (baseline)	5.2%	11.1%	3.7%
+0	Bigram	12.3%	22.1%	7.4%
+0	Trigram + backoff	13.4%	23.5%	7.8%
+1	Bigram	35.4%	54.1%	18.0%
+1	Trigram + backoff	36.7%	55.4%	18.5%
+2	Bigram	55.6%	72.1%	24.1%
+2	Trigram + backoff	56.5%	72.6%	24.2%
+Autocorrect
+Method	34-word manual test	Correction rate (recall)	Precision	Overall accuracy	Time per word
+pyspellchecker	94.1%	84.6%	84.6%	93.8%	0.15 ms
+Norvig (frequency)	85.3%	87.8%	63.5%	79.8%	12.6 ms
+Norvig + bigram context	88.2%	90.7%	65.6%	81.0%	12.6 ms
+
+Large test = 1,000 typos + 1,000 common correct words + 500 rare valid words.
+
+Key Insights
+Using context doubles autocomplete accuracy over the unigram baseline; typed letters help even more (recall@3 rises from 23.5% to 55.4% after 1 letter and 72.6% after 2).
+The trigram is only about 1 point better than the bigram while storing about twice as many entries, so the bigram is the best cost/benefit choice for a small corpus.
+pyspellchecker is the safest corrector (93.8% overall accuracy). My corpus-based corrector fixes more typos from the same books (90.7% with context) but wrongly changes 76% of valid words it has never seen, because its dictionary is small.
+Context helps ranking (about +3 points), but it can also hurt (realy became ready).
+Short words are hardest to correct (86% for 4-5 letters, 100% for 10+ letters).
+Limitations
+
+Small, old-fashioned corpus; no keyboard-layout, phonetic or personalisation data; real-word errors (their / there) are not detected. See Section 8 of the notebook for the full comparison with Google Keyboard.
+
+Files
+Autocomplete_Autocorrect.ipynb - main notebook with code, charts and observations
+gutenberg_corpus_clean.txt - the cleaned text corpus used (one sentence per line; the notebook also downloads the original automatically with NLTK)
+screenshots/ - top 20 words, autocomplete metrics, confusion matrices
+README.md - project description
